@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Microsoft Edge",
+    "paths": [
+      "%ProgramFiles(x86)%/Microsoft/Edge/Application/msedge.exe",
+      "%ProgramFiles%/Microsoft/Edge/Application/msedge.exe",
+      "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+      "/usr/bin/microsoft-edge"
+    ]
+  },
+  {
+    "name": "Google Chrome",
+    "paths": [
+      "%ProgramFiles%/Google/Chrome/Application/chrome.exe",
+      "%ProgramFiles(x86)%/Google/Chrome/Application/chrome.exe",
+      "%LOCALAPPDATA%/Google/Chrome/Application/chrome.exe",
+      "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "/usr/bin/google-chrome",
+      "/usr/bin/chromium"
+    ]
+  }
+]

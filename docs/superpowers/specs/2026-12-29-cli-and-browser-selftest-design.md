@@ -1,7 +1,6 @@
 # CLI conversion and browser self-test
 
-Status: design and Markdown-to-PDF scope approved 2026-12-29. The "Proposed decisions" and
-"Implementation order" sections await approval.
+Status: approved 2026-12-29. Work happens on `main`.
 
 ## Intent
 
@@ -71,7 +70,7 @@ download failure is reported as such and records no browser failure.
 - `pdfjs-dist` 4.10.38, loaded with `import()`, reads the PDF text.
 - `jsonc-parser` reads `settings.json`.
 
-## Proposed decisions
+## Decisions
 
 | Topic | Decision |
 |---|---|
@@ -84,7 +83,7 @@ download failure is reported as such and records no browser failure.
 
 ## Implementation order
 
-Work happens on a branch off `main`.
+Built directly from this document, test first.
 
 1. Confirm that diagram labels can be read from a generated PDF.
 2. Save the extracted text of sample conversions made by the existing code, as a baseline.

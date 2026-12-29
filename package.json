@@ -483,6 +483,11 @@
           "default": "http://www.plantuml.com/plantuml",
           "description": "plantuml server"
         },
+        "markdown-pdf.timeout": {
+          "type": "number",
+          "default": 60000,
+          "description": "Longest time [milliseconds] allowed for each browser step: start, page load, diagram rendering and printing."
+        },
         "markdown-pdf.StatusbarMessageTimeout": {
           "type": "number",
           "default": 10000,
