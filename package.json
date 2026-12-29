@@ -517,6 +517,7 @@
     "emoji-images": "^0.1.1",
     "gray-matter": "^4.0.2",
     "highlight.js": "^9.18.1",
+    "jsonc-parser": "^3.3.1",
     "markdown-it": "^10.0.0",
     "markdown-it-checkbox": "^1.1.0",
     "markdown-it-container": "^2.0.0",
@@ -526,6 +527,7 @@
     "markdown-it-plantuml": "^1.4.1",
     "mkdirp": "^1.0.3",
     "mustache": "^4.0.1",
+    "pdfjs-dist": "4.10.38",
     "puppeteer-core": "^2.1.1",
     "rimraf": "^3.0.2"
   }
