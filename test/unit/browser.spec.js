@@ -6,6 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const { selectBrowser, invalidate, NoUsableBrowserError, candidates } = require('../../core/browser');
 const { ScriptUnavailableError } = require('../../core/convert');
+const { PdfReaderError } = require('../../core/pdfText');
 const { tempDir, write } = require('./helpers');
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -146,4 +147,11 @@ test('the configured browser is first and a missing one is kept so it is reporte
   const list = candidates({ executablePath: path.resolve('missing-browser') });
   assert.strictEqual(list[0].configured, true);
   assert.strictEqual(list[0].name, 'Configured executablePath');
+});
+
+test('a PDF reader failure records nothing against the browser', async t => {
+  const s = setup(t, { A: new PdfReaderError('reader broke'), B: true });
+  await assert.rejects(s.select(), /reader broke/);
+  assert.deepStrictEqual(s.tried, ['A']);
+  assert.ok(!fs.existsSync(s.statePath));
 });

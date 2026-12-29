@@ -1,4 +1,8 @@
 # Change Log
+## 1.9.1 (2026/12/29)
+* Fix: exporting inside VS Code failed with `No "GlobalWorkerOptions.workerSrc" specified`.
+* Fix: a failure to read the self-test PDF is reported as such and is not recorded against the browser.
+
 ## 1.9.0 (2026/12/29)
 * Add: command line conversion to PDF for scripts (`mdpdf <file.md>... [--retest]`).
 * Add: the browser is chosen by a self-test that reads the PDF it produces (installed Edge or Chrome, `executablePath`, bundled Chromium).

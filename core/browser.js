@@ -3,6 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const { ScriptUnavailableError } = require('./convert');
+const { PdfReaderError } = require('./pdfText');
 
 const DEFAULT_SETTINGS = { retestDays: 7, retryFailedHours: 24 };
 const HOUR = 60 * 60 * 1000;
@@ -108,6 +109,7 @@ async function selectBrowser(request) {
       const result = await request.selftest(candidate);
       entry.version = result.version;
     } catch (error) {
+      if (error instanceof PdfReaderError) throw error;
       if (error instanceof ScriptUnavailableError) {
         if (selected && fs.existsSync(selected.path)) {
           warn('Browser self-test skipped, using ' + selected.name + ': ' + error.message);

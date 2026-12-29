@@ -2,11 +2,26 @@
 const fs = require('fs');
 const url = require('url');
 
+/* pdfjs itself failed, which says nothing about the PDF or the browser that printed it. */
+class PdfReaderError extends Error {}
+PdfReaderError.prototype.name = 'PdfReaderError';
+
+const moduleUrl = name => url.pathToFileURL(require.resolve('pdfjs-dist/legacy/build/' + name)).href;
+
+async function loadPdfjs() {
+  const pdfjs = await import(moduleUrl('pdf.mjs'));
+  // pdfjs finds its worker by itself only in plain Node, not in VS Code's extension host
+  pdfjs.GlobalWorkerOptions.workerSrc = moduleUrl('pdf.worker.mjs');
+  return pdfjs;
+}
+
 /* The text of every page, with runs of whitespace collapsed. */
 async function readPdfText(file) {
-  const pdfjs = await import(url.pathToFileURL(require.resolve('pdfjs-dist/legacy/build/pdf.mjs')).href);
-  const task = pdfjs.getDocument({ data: new Uint8Array(fs.readFileSync(file)), verbosity: 0 });
+  const data = new Uint8Array(fs.readFileSync(file));
+  let task;
   try {
+    const pdfjs = await loadPdfjs();
+    task = pdfjs.getDocument({ data, verbosity: 0 });
     const document = await task.promise;
     const pages = [];
     for (let n = 1; n <= document.numPages; n++) {
@@ -14,9 +29,12 @@ async function readPdfText(file) {
       pages.push(content.items.map(i => i.str + (i.hasEOL ? ' ' : '')).join(''));
     }
     return pages.join(' ').replace(/\s+/g, ' ');
+  } catch (error) {
+    if (error.name === 'InvalidPDFException') throw error;
+    throw new PdfReaderError('Cannot read the PDF text: ' + error.message);
   } finally {
-    await task.destroy();
+    if (task) await task.destroy();
   }
 }
 
-module.exports = { readPdfText };
+module.exports = { readPdfText, PdfReaderError };
