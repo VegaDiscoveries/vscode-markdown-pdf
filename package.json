@@ -2,7 +2,7 @@
   "name": "markdown-pdf",
   "displayName": "Markdown PDF",
   "description": "Convert Markdown to PDF",
-  "version": "1.8.5",
+  "version": "1.9.0",
   "publisher": "VegaDiscoveries",
   "icon": "images/icon.png",
   "engines": {
@@ -508,7 +508,8 @@
   },
   "scripts": {
     "vscode:prepublish": "node ./src/compile",
-    "test": "node ./test/runTest.js"
+    "test": "node ./test/runTest.js",
+    "test:unit": "node --test --test-concurrency=1 \"test/unit/*.spec.js\""
   },
   "devDependencies": {
     "glob": "^7.1.6",

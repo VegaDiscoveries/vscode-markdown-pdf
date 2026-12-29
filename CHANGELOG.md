@@ -1,4 +1,12 @@
 # Change Log
+## 1.9.0 (2026/12/29)
+* Add: command line conversion to PDF for scripts (`mdpdf <file.md>... [--retest]`).
+* Add: the browser is chosen by a self-test that reads the PDF it produces (installed Edge or Chrome, `executablePath`, bundled Chromium).
+* Add: option `markdown-pdf.timeout`.
+* Change: a Mermaid diagram that does not render fails the conversion instead of being left out.
+* Fix: output names replace the file extension, not the first `.md` in the path.
+* Fix: instruction files are converted without writing a temporary `.md` copy.
+
 ## 1.8.3 (2026/05/12)
 * Add: macOS auto-detection of Google Chrome on first launch — if Chrome is installed at the standard path, `markdown-pdf.executablePath` is configured automatically and no Chromium download occurs.
 * Update: README Install section updated to document macOS Chrome auto-detection vs Windows/Linux Chromium download behavior.

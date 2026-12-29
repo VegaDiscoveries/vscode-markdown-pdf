@@ -10,3 +10,7 @@ work/**
 *.bat
 .eslintrc.json
 sample/**
+.claude/**
+docs/**
+MD-to-PDF/**
+node_modules/@napi-rs/**

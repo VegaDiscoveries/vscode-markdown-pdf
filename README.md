@@ -180,6 +180,40 @@ If the download is not successful or you want to avoid downloading every time yo
 1. Open the Markdown file
 1. Auto convert on save
 
+## Command Line
+
+Scripts can create PDFs without VS Code running. The extension writes a launcher when it is activated:
+
+| Platform | Launcher |
+|---|---|
+| Windows | `%USERPROFILE%\.vegadiscoveries\markdown-pdf\mdpdf.cmd` |
+| macOS, Linux | `~/.vegadiscoveries/markdown-pdf/mdpdf` |
+
+```powershell
+$mdpdf = "$env:USERPROFILE\.vegadiscoveries\markdown-pdf\mdpdf.cmd"
+$pdf = & $mdpdf .\report.md
+if ($LASTEXITCODE -eq 0) { Invoke-Item $pdf }
+```
+
+PDF paths are printed on stdout and messages on stderr.
+
+| Exit code | Meaning |
+|---|---|
+| 0 | Success |
+| 1 | A conversion failed |
+| 2 | No usable browser |
+| 3 | Bad usage |
+
+Node.js must be on `PATH`. Settings are read from your user `settings.json` and from the nearest
+`.vscode/settings.json` above the Markdown file; `.code-workspace` files are not read.
+A failed conversion leaves an earlier PDF of the same name in place, so check the exit code.
+
+### Browser self-test
+
+The browser is tested by converting a known document and reading the PDF. The result is kept in
+`browser-check.json` beside the launcher. Edit its `settings` to change how often it is tested:
+`retestDays` (default 7) and `retryFailedHours` (default 24). `--retest` tests again immediately.
+
 ## Extension Settings
 
 [Visual Studio Code User and Workspace Settings](https://code.visualstudio.com/docs/customization/userandworkspace)

@@ -1,0 +1,4 @@
+{
+  "present": ["Selftest heading", "Selftest paragraph words", "Selftestcell", "Alphanode", "Betanode"],
+  "absent": ["graph TD", "```"]
+}
