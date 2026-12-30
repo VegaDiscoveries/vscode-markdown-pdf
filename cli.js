@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 'use strict';
+// stdout is reserved: a library that logs to the console must not end up among the paths.
+console.log = console.info = console.debug = console.error;
 // PDF paths go to stdout, everything else to stderr, so a script can consume the output.
 const fs = require('fs');
 const path = require('path');
@@ -28,7 +30,7 @@ async function main(args) {
       env.warn = message => console.error('Warning: ' + message);
       const output = await convertDocument({ file, type: 'pdf', options, env, force });
       force = false;
-      console.log(output);
+      process.stdout.write(output + '\n');
     } catch (error) {
       console.error(file + ': ' + error.message);
       if (error instanceof NoUsableBrowserError) return EXIT.noBrowser;

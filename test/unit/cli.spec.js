@@ -90,3 +90,31 @@ test('the launcher runs the CLI of the extension folder it was written for', t =
   const result = cli(dir, [write(dir, 'doc.md', '# x\n')], '{}', launcher);
   assert.strictEqual(result.code, 0, result.err);
 });
+
+function installedCli(t, extraEnv) {
+  const dir = tempDir(t);
+  const file = write(dir, 'doc.md', '# x\n');
+  const run = childProcess.spawnSync(process.execPath,
+    ['-r', path.join(__dirname, 'preload-installed.js'), path.join(ROOT, 'cli.js'), file], {
+      encoding: 'utf-8',
+      env: Object.assign({}, process.env, {
+        MDPDF_HOME: path.join(dir, 'state'),
+        MDPDF_USER_SETTINGS: write(dir, 'user.json', '{}'),
+        NODE_OPTIONS: '--no-deprecation'
+      }, extraEnv)
+    });
+  assert.strictEqual(run.status, 0, run.stderr);
+  return { run, pdf: path.join(dir, 'doc.pdf') };
+}
+
+test('without the canvas package a self-testing run prints the path and no warnings', t => {
+  const { run, pdf } = installedCli(t);
+  assert.strictEqual(run.stdout.trim(), pdf);
+  assert.doesNotMatch(run.stderr, /canvas|polyfill/i);
+});
+
+test('console output from a library goes to stderr, leaving stdout to the paths', t => {
+  const { run, pdf } = installedCli(t, { MDPDF_TEST_NOISE: '1' });
+  assert.strictEqual(run.stdout.trim(), pdf);
+  assert.match(run.stderr, /library noise/);
+});

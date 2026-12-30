@@ -8,8 +8,30 @@ PdfReaderError.prototype.name = 'PdfReaderError';
 
 const moduleUrl = name => url.pathToFileURL(require.resolve('pdfjs-dist/legacy/build/' + name)).href;
 
-async function loadPdfjs() {
-  const pdfjs = await import(moduleUrl('pdf.mjs'));
+/*
+ * On load, pdfjs warns that it cannot draw pages without @napi-rs/canvas, which is not
+ * packaged because only text is read here. Those messages alone are dropped.
+ */
+const CANVAS_WARNING = /@napi-rs\/canvas|Cannot polyfill/;
+
+async function importQuietly() {
+  const log = console.log;
+  console.log = (...args) => { if (!CANVAS_WARNING.test(args[0])) log(...args); };
+  try {
+    return await import(moduleUrl('pdf.mjs'));
+  } finally {
+    console.log = log;
+  }
+}
+
+let loading;
+function loadPdfjs() {
+  // shared, so that overlapping reads never swap console.log twice
+  loading = loading || importQuietly().then(configure);
+  return loading;
+}
+
+function configure(pdfjs) {
   // pdfjs finds its worker by itself only in plain Node, not in VS Code's extension host
   pdfjs.GlobalWorkerOptions.workerSrc = moduleUrl('pdf.worker.mjs');
   return pdfjs;

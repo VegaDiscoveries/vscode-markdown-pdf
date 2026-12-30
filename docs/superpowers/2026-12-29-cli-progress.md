@@ -4,10 +4,10 @@ Updated 2026-12-29. Design: [specs/2026-12-29-cli-and-browser-selftest-design.md
 
 ## State
 
-The design is implemented as version 1.9.1: the extension and `cli.js` share `core/`.
+The design is implemented as version 1.9.2: the extension and `cli.js` share `core/`.
 
 ```bash
-npm run test:unit     # 45 pass; needs Chrome or Edge and network access
+npm run test:unit     # 47 pass; needs Chrome or Edge and network access
 ```
 
 ## 1.9.1
@@ -15,6 +15,9 @@ npm run test:unit     # 45 pass; needs Chrome or Edge and network access
 1.9.0 failed every export inside VS Code, because `pdfjs-dist` did not find its worker in the
 extension host. `test/unit/pdfText.spec.js` covers this. Tests run under plain Node, so behaviour
 that differs in the extension host needs its own simulation or a check in VS Code.
+
+The `.vsix` leaves out `@napi-rs/canvas`, which the project folder has. `test/unit/preload-installed.js`
+hides it, so that CLI tests see what an installed copy sees.
 
 ## Remaining
 

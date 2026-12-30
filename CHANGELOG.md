@@ -1,4 +1,8 @@
 # Change Log
+## 1.9.2 (2026/12/29)
+* Fix: the command line printed `@napi-rs/canvas` warnings among the PDF paths on stdout.
+* Change: anything a library logs to the console during a command line run goes to stderr.
+
 ## 1.9.1 (2026/12/29)
 * Fix: exporting inside VS Code failed with `No "GlobalWorkerOptions.workerSrc" specified`.
 * Fix: a failure to read the self-test PDF is reported as such and is not recorded against the browser.
